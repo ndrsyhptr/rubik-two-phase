@@ -17,7 +17,7 @@ const SOLVED = 'UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB';
 /** The whole wall is carried by these counts: probes are the only currency used here. */
 const PLAN = [
   { depth: 22, attempts: 1, probes: 0 }, // insurance: one answer, no probing
-  { depth: 19, attempts: 3, probes: 2000 }, // then one restart per face axis, with its probe run
+  { depth: 19, attempts: 2, probes: 2000 }, // then one restart per face axis, with its probe run
 ];
 
 const len = (s) => (s ? s.trim().split(/\s+/).filter(Boolean).length : 99);
@@ -75,6 +75,21 @@ for (const id of readdirSync(I).sort()) {
         /* keep the answer so far */
       }
       if (got && len(got) < len(best)) best = got;
+    }
+  }
+  // A cube still over 18 lies deep: widen the phase-1 search instead, which probes cheap there.
+  if (best && len(best) > 18) {
+    const mirror = Cube.fromFacelets(SOLVED).apply(parseMoves(best)).toFacelets();
+    for (let n = 0; n < 2; n++) {
+      for (const [side, flip] of [[facelets, false], [mirror, true]]) {
+        let got = '';
+        try {
+          got = attempt(cube, side, 21, 15000, n % 3, flip);
+        } catch {
+          /* keep the answer so far */
+        }
+        if (got && len(got) < len(best)) best = got;
+      }
     }
   }
   mkdirSync(join(O, id), { recursive: true });
