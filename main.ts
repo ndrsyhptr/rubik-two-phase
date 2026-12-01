@@ -77,12 +77,12 @@ for (const id of readdirSync(I).sort()) {
       if (got && len(got) < len(best)) best = got;
     }
     // A cube still over 18 lies deep: widen the phase-1 search instead, which probes cheap here.
-    if (len(best) > 18) {
+    if (len(best) > 17) {
       for (let n = 0; n < 3; n++) {
         for (const [side, flip] of [[facelets, false], [mirror, true]]) {
           let got = '';
           try {
-            got = attempt(cube, side, 20, 8000, n % 3, flip);
+            got = attempt(cube, side, 21, 15000, n % 3, flip);
           } catch {
             /* keep the answer so far */
           }
