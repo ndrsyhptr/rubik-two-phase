@@ -15,15 +15,16 @@ Per instance:
 1. one first answer at phase-1 depth 22, so a cube is never left unanswered;
 2. three restart attempts at depth 19, one per face axis, each probed 2000 times and cut there;
 3. if the best so far is still over 17, the same again over the *inverse* cube, three attempts, whose
-   answers are read back over the original — a second search tree over the same cube;
-4. if it is over 18, a wider phase-1 (depth 20, 8000 probes) from both sides.
+   answers are read back over the original — a second search tree over the same cube.
 
 Every candidate is applied to the real cube with `cube.mjs` (the kit baseline's cube model, MIT, from
 cubejs) and only kept if it solves; min2phase will now and then return a move list that does not, and
 a longer valid answer beats a shorter broken one.
 
 Depth and probe counts were tuned on the practice set with the kit's `grade-local` in the pinned node22
-image: 803,177 of 1,000,000 at about 36 s of the 60 s wall, two executions byte for byte equal.
+image: 798,217 of 1,000,000 at about 30 s of the 60 s wall, two executions byte for byte equal. Deeper
+phase-1 passes on the cubes that stay long were worth about 5,000 points but cost half the margin, so
+they were dropped.
 
 ## Layout
 

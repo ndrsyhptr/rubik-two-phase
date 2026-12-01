@@ -27,9 +27,9 @@ const inverted = (moves) =>
 engine.initFull();
 
 /** Probes one attempt on `facelets`: its shortest answer that still solves `cube`, or "". */
-function attempt(cube, facelets, depth, probes, axis, flip) {
+function attempt(cube, facelets, depth, probes, axis, flip, last) {
   const search = new engine.Search();
-  const found = [search.solution(facelets, depth, 1e9, 0, 0, axis, undefined)];
+  const found = [search.solution(facelets, depth, 1e9, 0, 0, axis, last)];
   let used = 0;
   while (used < probes) {
     const take = Math.min(2000, probes - used);
@@ -75,20 +75,6 @@ for (const id of readdirSync(I).sort()) {
         /* keep the answer so far */
       }
       if (got && len(got) < len(best)) best = got;
-    }
-    // A cube still over 18 lies deep: widen the phase-1 search instead, which probes cheap here.
-    if (len(best) > 17) {
-      for (let n = 0; n < 3; n++) {
-        for (const [side, flip] of [[facelets, false], [mirror, true]]) {
-          let got = '';
-          try {
-            got = attempt(cube, side, 21, 15000, n % 3, flip);
-          } catch {
-            /* keep the answer so far */
-          }
-          if (got && len(got) < len(best)) best = got;
-        }
-      }
     }
   }
   mkdirSync(join(O, id), { recursive: true });
